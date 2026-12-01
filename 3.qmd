@@ -1,0 +1,1647 @@
+
+---
+title: "Medidas de tendencia central y dispersión"
+subtitle: "Media aritmética, media armónica y media geométrica"
+author:
+  - "David Santiago Rivas Portela"
+  - "Judy Esperanza Jiménez Rodríguez"
+date: "24 de noviembre de 2026"
+lang: es
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: right
+    toc-title: "Contenido del trabajo"
+    number-sections: false
+    fontsize: 11pt
+    linestretch: 1.5
+    page-layout: article
+    smooth-scroll: true
+    embed-resources: true
+    code-fold: true
+    code-summary: "Consultar código"
+    
+
+execute:
+  echo: true
+  warning: false
+  message: false
+  freeze: auto
+---
+
+
+```{=html}
+<style>
+.portada-esap {
+  min-height: 85vh;
+  padding: 35px 45px;
+  font-family: Arial, sans-serif;
+  color: #263445;
+}
+
+.quarto-title-block {
+  display: none;
+}
+
+.portada-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 4px solid #C69B3C;
+  padding-bottom: 22px;
+}
+
+.portada-logo {
+  width: 120px;
+  height: auto;
+}
+
+.portada-institucion {
+  color: #17365D;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+.portada-titulo {
+  text-align: center;
+  margin-top: 85px;
+  margin-bottom: 65px;
+}
+
+.portada-titulo h1 {
+  color: #17365D;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.portada-subtitulo {
+  color: #536273;
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+.portada-estudiantes {
+  text-align: center;
+  font-size: 16px;
+  line-height: 2;
+  margin: 50px 0;
+}
+
+.portada-estudiantes strong {
+  color: #17365D;
+}
+
+.portada-datos {
+  background: #EAF1F8;
+  border-left: 5px solid #C69B3C;
+  padding: 22px 30px;
+  margin: 35px 0;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.portada-datos strong {
+  color: #17365D;
+}
+
+.portada-pie {
+  text-align: center;
+  color: #17365D;
+  font-weight: bold;
+  margin-top: 55px;
+  line-height: 1.8;
+  letter-spacing: 2px;
+}
+</style>
+
+<div class="portada-esap">
+
+  <div class="portada-encabezado">
+    <img src="Logo_Esap.png"
+         class="portada-logo"
+         alt="Logo ESAP">
+
+    <div class="portada-institucion">
+      ESCUELA SUPERIOR DE<br>
+      ADMINISTRACIÓN PÚBLICA<br>
+      <span style="font-size:12px; font-weight:normal;">
+        ESAP – COLOMBIA
+      </span>
+    </div>
+  </div>
+
+  <div class="portada-titulo">
+    <h1>MEDIDAS DE TENDENCIA CENTRAL Y DISPERSIÓN</h1>
+
+    <div class="portada-subtitulo">
+      Media aritmética, media armónica y media geométrica
+    </div>
+  </div>
+
+  <div class="portada-estudiantes">
+    <strong>PRESENTADO POR</strong><br>
+    David Santiago Rivas Portela<br>
+    Judy Esperanza Jiménez Rodríguez
+  </div>
+
+  <div class="portada-datos">
+    <strong>Programa:</strong> Administración Pública Territorial<br>
+    <strong>Asignatura:</strong> Estadística I<br>
+    <strong>Docente:</strong> Dagoberto Salgado Horta<br>
+  </div>
+
+  <div class="portada-pie">
+    IBAGUÉ – TOLIMA<br>
+    2026
+  </div>
+
+</div>
+
+<div style="page-break-after: always;"></div>
+```
+
+
+# Presentación
+
+El presente taller desarrolla diez ejercicios sobre medidas de tendencia central, aplicados a situaciones simuladas de la gestión pública. Se estudian la media aritmética, la media armónica y la media geométrica, tanto para datos individuales como para datos organizados en frecuencias e intervalos.
+
+El propósito no es solamente obtener resultados numéricos, sino comprender **cuándo corresponde utilizar cada promedio**, cómo se calcula y qué significado tiene dentro de un indicador administrativo.
+
+::: {.callout-note}
+## Objetivo del taller
+
+Aplicar e interpretar las medidas de tendencia central en indicadores relacionados con la atención ciudadana, el trabajo de brigadas, el recaudo municipal, la productividad administrativa y la cobertura de servicios.
+:::
+
+# Conceptos fundamentales
+
+## Media aritmética
+
+Es la suma de todos los valores dividida entre el número de observaciones. Se utiliza cuando los datos son magnitudes aditivas y tienen la misma importancia.
+
+$$
+\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+$$
+
+Para datos con frecuencias:
+
+$$
+\bar{x}=\frac{\sum f_i x_i}{\sum f_i}
+$$
+
+## Media armónica
+
+Se utiliza especialmente para promediar tasas o razones cuando existe una relación inversa entre la tasa y el tiempo o la exposición.
+
+$$
+H=\frac{n}{\sum_{i=1}^{n}\frac{1}{x_i}}
+$$
+
+Con frecuencias:
+
+$$
+H=\frac{\sum f_i}{\sum \frac{f_i}{x_i}}
+$$
+
+## Media geométrica
+
+Se emplea para resumir factores positivos que se combinan multiplicativamente, como los factores de crecimiento de un año a otro.
+
+$$
+G=\sqrt[n]{x_1x_2\cdots x_n}
+=\exp\left(\frac{1}{n}\sum_{i=1}^{n}\ln(x_i)\right)
+$$
+
+Con frecuencias:
+
+$$
+G=\exp\left(\frac{\sum f_i\ln(x_i)}{\sum f_i}\right)
+$$
+
+# Preparación del análisis
+
+El documento utiliza R, `ggplot2` para las gráficas y `knitr` para presentar tablas. Los cálculos principales se realizan con fórmulas explícitas y, cuando corresponde, se contrastan con funciones de paquetes estadísticos.
+
+```{r}
+paquetes <- c("ggplot2", "knitr", "psych", "DescTools")
+
+faltantes <- paquetes[
+  !vapply(paquetes, requireNamespace, logical(1), quietly = TRUE)
+]
+
+if (length(faltantes) > 0) {
+  install.packages(
+    faltantes,
+    repos = "https://cloud.r-project.org"
+  )
+}
+
+options(scipen = 999, digits = 4)
+
+azul <- "#3977A8"
+verde <- "#268C79"
+morado <- "#8064A2"
+rojo <- "#C0392B"
+
+tema_esap <- ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(
+      face = "bold",
+      color = "#17365D",
+      size = 14
+    ),
+    plot.subtitle = ggplot2::element_text(color = "gray35"),
+    axis.title = ggplot2::element_text(
+      face = "bold",
+      color = "#34495E"
+    ),
+    panel.grid.minor = ggplot2::element_blank(),
+    plot.title.position = "plot"
+  )
+
+tabla_html <- function(datos, digitos = 3) {
+  knitr::kable(
+    datos,
+    format = "html",
+    digits = digitos,
+    row.names = FALSE,
+    align = "c",
+    table.attr = 'class="table table-striped table-hover"'
+  )
+}
+
+media_armonica_pond <- function(x, f) {
+  stopifnot(
+    length(x) == length(f),
+    all(x > 0),
+    all(f >= 0),
+    sum(f) > 0
+  )
+
+  sum(f) / sum(f / x)
+}
+
+media_geometrica_pond <- function(x, f) {
+  stopifnot(
+    length(x) == length(f),
+    all(x > 0),
+    all(f >= 0),
+    sum(f) > 0
+  )
+
+  exp(sum(f * log(x)) / sum(f))
+}
+```
+
+# Parte I. Datos no agrupados
+
+## Ejercicio 1. Tiempos de respuesta a solicitudes
+
+**Situación:** se registraron los días hábiles que tardó una oficina en responder doce solicitudes ciudadanas. La meta institucional es responder en un máximo de cinco días hábiles.
+
+**Datos:** 3, 5, 4, 6, 8, 4, 7, 5, 3, 9, 6 y 4 días.
+
+```{r}
+dias <- c(3, 5, 4, 6, 8, 4, 7, 5, 3, 9, 6, 4)
+
+media_dias <- mean(dias)
+meta <- 5
+
+datos_e1 <- data.frame(
+  Solicitud = seq_along(dias),
+  Dias_habiles = dias
+)
+
+tabla_html(datos_e1)
+```
+
+**Cálculo:**
+
+$$
+\bar{x}=\frac{3+5+4+6+8+4+7+5+3+9+6+4}{12}
+$$
+
+```{r}
+cat(
+  "Media aritmética:",
+  round(media_dias, 2),
+  "días hábiles"
+)
+```
+
+```{r}
+ggplot2::ggplot(
+  datos_e1,
+  ggplot2::aes(
+    x = factor(Solicitud),
+    y = Dias_habiles
+  )
+) +
+  ggplot2::geom_col(fill = azul, width = 0.68) +
+  ggplot2::geom_hline(
+    yintercept = meta,
+    color = rojo,
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  ggplot2::annotate(
+    "text",
+    x = 10.5,
+    y = meta + 0.45,
+    label = "Meta: 5 días",
+    color = rojo,
+    hjust = 1
+  ) +
+  ggplot2::labs(
+    title = "Tiempo de respuesta por solicitud",
+    subtitle = "La línea punteada representa la meta institucional",
+    x = "Número de solicitud",
+    y = "Días hábiles"
+  ) +
+  tema_esap
+```
+
+**Interpretación:** el tiempo promedio de respuesta es de **`r round(media_dias, 2)` días hábiles**. Como el resultado supera la meta de cinco días, la oficina no alcanza el estándar institucional en promedio.
+
+La media aritmética es apropiada porque se promedian tiempos expresados en la misma unidad y cada solicitud tiene el mismo peso.
+
+## Ejercicio 2. Velocidad de atención de brigadas
+
+**Situación:** cinco brigadas recorren distancias iguales y registran las siguientes velocidades: 24, 30, 36, 40 y 45 km/h.
+
+Para promediar velocidades en recorridos de igual longitud se utiliza la media armónica.
+
+```{r}
+velocidad <- c(24, 30, 36, 40, 45)
+
+H_velocidad <- length(velocidad) / sum(1 / velocidad)
+
+A_velocidad <- mean(velocidad)
+
+datos_e2 <- data.frame(
+  Brigada = paste("Brigada", seq_along(velocidad)),
+  Velocidad_kmh = velocidad
+)
+
+tabla_html(datos_e2)
+```
+
+**Cálculo:**
+
+$$
+H=\frac{5}{
+\frac{1}{24}+
+\frac{1}{30}+
+\frac{1}{36}+
+\frac{1}{40}+
+\frac{1}{45}
+}
+$$
+
+```{r}
+cat(
+  "Media armónica:",
+  round(H_velocidad, 2),
+  "km/h\n"
+)
+
+cat(
+  "Media aritmética para comparación:",
+  round(A_velocidad, 2),
+  "km/h"
+)
+```
+
+```{r}
+ggplot2::ggplot(
+  datos_e2,
+  ggplot2::aes(
+    x = Brigada,
+    y = Velocidad_kmh
+  )
+) +
+  ggplot2::geom_col(
+    fill = verde,
+    width = 0.68
+  ) +
+  ggplot2::geom_hline(
+    yintercept = H_velocidad,
+    color = rojo,
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  ggplot2::labs(
+    title = "Velocidad registrada por las brigadas",
+    subtitle = paste(
+      "Línea punteada: media armónica =",
+      round(H_velocidad, 2),
+      "km/h"
+    ),
+    x = NULL,
+    y = "Velocidad (km/h)"
+  ) +
+  tema_esap
+```
+
+**Interpretación:** la velocidad promedio para recorridos de igual longitud es **`r round(H_velocidad, 2)` km/h**.
+
+La media armónica es pertinente porque, para una misma distancia, el tiempo empleado cambia de manera inversa a la velocidad. Si las distancias fueran diferentes, sería necesario conocer cada distancia y su tiempo correspondiente.
+
+## Ejercicio 3. Crecimiento de la recaudación municipal
+
+**Situación:** se registraron tasas anuales de crecimiento del recaudo de 6 %, 9 %, 12 %, 5 % y 10 %.
+
+Para calcular el crecimiento compuesto se convierten las tasas en factores multiplicativos.
+
+```{r}
+tasas <- c(6, 9, 12, 5, 10)
+
+factores <- 1 + tasas / 100
+
+G_recaudo <- exp(mean(log(factores)))
+
+tasa_compuesta <- (G_recaudo - 1) * 100
+
+tasa_aritmetica <- mean(tasas)
+
+datos_e3 <- data.frame(
+  Periodo = paste("Año", seq_along(tasas)),
+  Tasa_porcentual = tasas,
+  Factor_crecimiento = factores
+)
+
+tabla_html(datos_e3)
+```
+
+**Cálculo:**
+
+$$
+G=\sqrt[5]{
+1.06\times1.09\times1.12\times1.05\times1.10
+}
+$$
+
+$$
+\text{Tasa compuesta}=(G-1)\times100
+$$
+
+```{r}
+cat(
+  "Factor geométrico:",
+  round(G_recaudo, 4),
+  "\n"
+)
+
+cat(
+  "Tasa anual compuesta:",
+  round(tasa_compuesta, 2),
+  "%\n"
+)
+
+cat(
+  "Media aritmética de las tasas:",
+  round(tasa_aritmetica, 2),
+  "%"
+)
+```
+
+```{r}
+ggplot2::ggplot(
+  datos_e3,
+  ggplot2::aes(
+    x = Periodo,
+    y = Tasa_porcentual
+  )
+) +
+  ggplot2::geom_col(
+    fill = morado,
+    width = 0.68
+  ) +
+  ggplot2::geom_hline(
+    yintercept = tasa_compuesta,
+    color = rojo,
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  ggplot2::labs(
+    title = "Crecimiento anual de la recaudación",
+    subtitle = paste(
+      "Tasa compuesta equivalente:",
+      round(tasa_compuesta, 2),
+      "%"
+    ),
+    x = NULL,
+    y = "Crecimiento anual (%)"
+  ) +
+  tema_esap
+```
+
+**Interpretación:** la tasa anual compuesta equivale a **`r round(tasa_compuesta, 2)` %**.
+
+Este valor representa una tasa constante hipotética que produciría el mismo crecimiento acumulado durante los cinco periodos. Puede diferir de la media aritmética porque los porcentajes se acumulan mediante multiplicación de factores.
+
+# Parte II. Datos agrupados en frecuencias
+
+## Ejercicio 4. Número de trámites atendidos
+
+**Situación:** se agruparon funcionarios según el número de trámites atendidos durante una jornada.
+
+Como cada valor tiene una frecuencia, se calcula una media aritmética ponderada.
+
+```{r}
+xi4 <- c(8, 10, 12, 14, 16)
+
+fi4 <- c(3, 5, 9, 8, 5)
+
+N4 <- sum(fi4)
+
+tabla4 <- data.frame(
+  xi = xi4,
+  fi = fi4
+)
+
+tabla4$fi_xi <- tabla4$fi * tabla4$xi
+
+tabla4$proporcion <- tabla4$fi / N4
+
+A4 <- sum(tabla4$fi_xi) / N4
+
+tabla_html(tabla4)
+```
+
+**Cálculo:**
+
+$$
+\bar{x}=\frac{\sum f_i x_i}{N}
+$$
+
+$$
+\bar{x}=
+\frac{
+3(8)+5(10)+9(12)+8(14)+5(16)
+}{30}
+$$
+
+```{r}
+cat(
+  "Total de funcionarios:",
+  N4,
+  "\n"
+)
+
+cat(
+  "Promedio:",
+  round(A4, 2),
+  "trámites por funcionario"
+)
+```
+
+```{r}
+ggplot2::ggplot(
+  tabla4,
+  ggplot2::aes(
+    x = factor(xi),
+    y = fi
+  )
+) +
+  ggplot2::geom_col(
+    fill = azul,
+    width = 0.68
+  ) +
+  ggplot2::labs(
+    title = "Distribución de trámites atendidos",
+    subtitle = "La frecuencia indica cuántos funcionarios atendieron cada cantidad",
+    x = "Trámites atendidos",
+    y = "Número de funcionarios"
+  ) +
+  tema_esap
+```
+
+**Interpretación:** cada funcionario atendió en promedio **`r round(A4, 2)` trámites**.
+
+Es necesario ponderar por las frecuencias, porque los valores no aparecen el mismo número de veces. Calcular simplemente el promedio de los cinco valores distintos daría un resultado incorrecto para este conjunto.
+
+## Ejercicio 5. Tasas de procesamiento de expedientes
+
+**Situación:** se registraron tasas de procesamiento de expedientes y sus frecuencias.
+
+Se calcula la media armónica ponderada, teniendo presente que su interpretación depende de cómo se definieron las frecuencias y la exposición de cada observación.
+
+```{r}
+xi5 <- c(4, 5, 8, 10)
+
+fi5 <- c(4, 6, 7, 3)
+
+N5 <- sum(fi5)
+
+tabla5 <- data.frame(
+  xi = xi5,
+  fi = fi5
+)
+
+tabla5$fi_sobre_xi <- tabla5$fi / tabla5$xi
+
+H5 <- media_armonica_pond(xi5, fi5)
+
+A5 <- sum(fi5 * xi5) / N5
+
+tabla_html(tabla5)
+```
+
+**Cálculo:**
+
+$$
+H=\frac{\sum f_i}{\sum \frac{f_i}{x_i}}
+$$
+
+```{r}
+cat(
+  "Total de observaciones:",
+  N5,
+  "\n"
+)
+
+cat(
+  "Media armónica ponderada:",
+  round(H5, 2),
+  "expedientes por hora\n"
+)
+
+cat(
+  "Media aritmética ponderada (comparación):",
+  round(A5, 2),
+  "expedientes por hora"
+)
+```
+
+```{r}
+ggplot2::ggplot(
+  tabla5,
+  ggplot2::aes(
+    x = factor(xi),
+    y = fi
+  )
+) +
+  ggplot2::geom_col(
+    fill = verde,
+    width = 0.68
+  ) +
+  ggplot2::labs(
+    title = "Frecuencia de las tasas de procesamiento",
+    x = "Tasa (expedientes por hora)",
+    y = "Frecuencia"
+  ) +
+  tema_esap
+```
+
+**Interpretación y precaución:** la media armónica ponderada calculada es **`r round(H5, 2)` expedientes por hora**.
+
+Sin embargo, no debe afirmarse automáticamente que representa la productividad global del grupo. Para obtener una tasa global de expedientes por hora se necesita dividir el total de expedientes procesados entre el total de horas trabajadas.
+
+La media armónica solo tiene una interpretación adecuada cuando el diseño de los datos y las ponderaciones corresponden a las condiciones matemáticas de esa medida.
+
+## Ejercicio 6. Factores de crecimiento de la cobertura
+
+**Situación:** se agruparon factores de crecimiento de cobertura y sus frecuencias.
+
+Al tratarse de factores multiplicativos positivos, se utiliza la media geométrica ponderada.
+
+```{r}
+xi6 <- c(1.02, 1.05, 1.08, 1.12)
+
+fi6 <- c(4, 8, 5, 3)
+
+tabla6 <- data.frame(
+  xi = xi6,
+  fi = fi6
+)
+
+tabla6$log_xi <- log(tabla6$xi)
+
+tabla6$fi_log_xi <- tabla6$fi * tabla6$log_xi
+
+G6 <- media_geometrica_pond(xi6, fi6)
+
+tasa6 <- (G6 - 1) * 100
+
+tabla_html(tabla6, digitos = 5)
+```
+
+**Cálculo:**
+
+$$
+G=\exp\left(
+\frac{\sum f_i\ln(x_i)}{\sum f_i}
+\right)
+$$
+
+```{r}
+cat(
+  "Factor geométrico ponderado:",
+  round(G6, 5),
+  "\n"
+)
+
+cat(
+  "Tasa equivalente:",
+  round(tasa6, 2),
+  "%"
+)
+```
+
+```{r}
+ggplot2::ggplot(
+  tabla6,
+  ggplot2::aes(
+    x = factor(xi),
+    y = fi
+  )
+) +
+  ggplot2::geom_col(
+    fill = morado,
+    width = 0.68
+  ) +
+  ggplot2::labs(
+    title = "Factores de crecimiento de la cobertura",
+    x = "Factor de crecimiento",
+    y = "Frecuencia"
+  ) +
+  tema_esap
+```
+
+**Interpretación:** el factor geométrico ponderado equivale a una variación aproximada de **`r round(tasa6, 2)` %** respecto de la unidad.
+
+La media geométrica resulta apropiada porque los factores positivos representan cambios multiplicativos y no simples cantidades que se suman.
+
+# Parte III. Datos agrupados en intervalos
+
+Cuando los datos se presentan en intervalos, se utiliza la **marca de clase**, que corresponde al punto medio de cada intervalo.
+
+Por ello, los resultados son aproximaciones y no sustituyen el cálculo con los datos individuales.
+
+## Ejercicio 7. Gasto mensual por habitante
+
+**Situación:** se agruparon los gastos mensuales por habitante, expresados en miles de pesos, según intervalos de gasto.
+
+```{r}
+Li7 <- c(100, 200, 300, 400, 500)
+
+Ls7 <- c(200, 300, 400, 500, 600)
+
+fi7 <- c(5, 9, 14, 8, 4)
+
+tabla7 <- data.frame(
+  Limite_inferior = Li7,
+  Limite_superior = Ls7,
+  fi = fi7
+)
+
+tabla7$mi <- (
+  tabla7$Limite_inferior +
+  tabla7$Limite_superior
+) / 2
+
+tabla7$fi_mi <- tabla7$fi * tabla7$mi
+
+A7 <- sum(tabla7$fi_mi) / sum(tabla7$fi)
+
+tabla_html(tabla7)
+```
+
+**Cálculo:**
+
+$$
+m_i=\frac{L_i+L_s}{2}
+$$
+
+$$
+\bar{x}\approx\frac{\sum f_i m_i}{\sum f_i}
+$$
+
+```{r}
+cat(
+  "Gasto promedio aproximado:",
+  round(A7, 2),
+  "miles de pesos por habitante"
+)
+```
+
+```{r}
+etiquetas7 <- paste(
+  Li7,
+  Ls7,
+  sep = " - "
+)
+
+ggplot2::ggplot(
+  tabla7,
+  ggplot2::aes(
+    x = factor(
+      etiquetas7,
+      levels = etiquetas7
+    ),
+    y = fi
+  )
+) +
+  ggplot2::geom_col(
+    fill = azul,
+    width = 0.68
+  ) +
+  ggplot2::labs(
+    title = "Distribución del gasto mensual por habitante",
+    x = "Intervalo (miles de pesos)",
+    y = "Frecuencia"
+  ) +
+  tema_esap
+```
+
+**Interpretación:** el gasto mensual estimado es de **`r round(A7, 2)` miles de pesos por habitante**.
+
+Es un promedio aproximado porque se supone que todos los registros de cada intervalo pueden representarse mediante su punto medio.
+
+## Ejercicio 8. Índice de crecimiento de ingresos
+
+**Situación:** los factores de crecimiento de ingresos se organizaron en intervalos.
+
+Se aplica la media geométrica a las marcas de clase, ponderadas por sus frecuencias.
+
+```{r}
+Li8 <- c(1.00, 1.04, 1.08, 1.12)
+
+Ls8 <- c(1.04, 1.08, 1.12, 1.16)
+
+fi8 <- c(6, 10, 9, 5)
+
+tabla8 <- data.frame(
+  Limite_inferior = Li8,
+  Limite_superior = Ls8,
+  fi = fi8
+)
+
+tabla8$mi <- (
+  tabla8$Limite_inferior +
+  tabla8$Limite_superior
+) / 2
+
+tabla8$log_mi <- log(tabla8$mi)
+
+tabla8$fi_log_mi <- tabla8$fi * tabla8$log_mi
+
+G8 <- exp(
+  sum(tabla8$fi_log_mi) /
+  sum(tabla8$fi)
+)
+
+tasa8 <- (G8 - 1) * 100
+
+A8 <- sum(
+  tabla8$fi * tabla8$mi
+) / sum(tabla8$fi)
+
+tabla_html(tabla8, digitos = 5)
+```
+
+**Cálculo:**
+
+$$
+G\approx\exp\left(
+\frac{\sum f_i\ln(m_i)}{\sum f_i}
+\right)
+$$
+
+$$
+\text{Tasa equivalente}=(G-1)\times100
+$$
+
+```{r}
+cat(
+  "Media geométrica aproximada:",
+  round(G8, 5),
+  "\n"
+)
+
+cat(
+  "Tasa equivalente aproximada:",
+  round(tasa8, 2),
+  "%\n"
+)
+
+cat(
+  "Media aritmética de las marcas de clase:",
+  round(A8, 5)
+)
+```
+
+```{r}
+etiquetas8 <- paste(
+  Li8,
+  Ls8,
+  sep = " - "
+)
+
+ggplot2::ggplot(
+  tabla8,
+  ggplot2::aes(
+    x = factor(
+      etiquetas8,
+      levels = etiquetas8
+    ),
+    y = fi
+  )
+) +
+  ggplot2::geom_col(
+    fill = morado,
+    width = 0.68
+  ) +
+  ggplot2::labs(
+    title = "Distribución de los factores de crecimiento de ingresos",
+    x = "Intervalo del factor",
+    y = "Frecuencia"
+  ) +
+  tema_esap
+```
+
+**Interpretación:** la tasa equivalente aproximada es de **`r round(tasa8, 2)` %**.
+
+La estimación utiliza las marcas de clase como representación de los factores incluidos en cada intervalo. La media geométrica es pertinente porque los factores de crecimiento se combinan de manera multiplicativa.
+
+# Parte IV. Integración y análisis
+
+## Ejercicio 9. Selección de la medida adecuada
+
+No existe una única media que sea correcta para todos los indicadores. La elección depende de la naturaleza de los datos y de la forma en que se relacionan entre sí.
+
+```{r}
+seleccion9 <- data.frame(
+  Indicador = c(
+    "Días de resolución de trámites",
+    "Velocidades en recorridos de igual longitud",
+    "Factores anuales de crecimiento de cobertura"
+  ),
+
+  Medida = c(
+    "Media aritmética",
+    "Media armónica",
+    "Media geométrica"
+  ),
+
+  Justificacion = c(
+    "Los tiempos son magnitudes aditivas y cada solicitud tiene el mismo peso.",
+
+    "Para distancias iguales, el tiempo varía inversamente con la velocidad.",
+
+    "Los factores anuales se encadenan multiplicativamente."
+  ),
+
+  Ejemplo_adicional = c(
+    "Gasto promedio mensual en papelería por dependencia.",
+
+    "Rendimiento de vehículos oficiales en una ruta de igual longitud.",
+
+    "Variación anual del recaudo del impuesto predial durante varios años."
+  )
+)
+
+tabla_html(seleccion9, digitos = 2)
+```
+
+**Análisis:** la media aritmética resume cantidades aditivas; la armónica permite promediar determinadas tasas cuando existe una relación inversa con la exposición; y la geométrica resume factores positivos que se multiplican a lo largo del tiempo.
+
+Aplicar una medida sin considerar la estructura del indicador puede llevar a conclusiones equivocadas.
+
+## Ejercicio 10. Informe breve de resultados
+
+A continuación se integran los resultados principales de los ocho ejercicios anteriores.
+
+```{r}
+resumen10 <- data.frame(
+
+  Ejercicio = paste(
+    "Ejercicio",
+    1:8
+  ),
+
+  Indicador = c(
+    "Tiempo de respuesta",
+    "Velocidad en distancias iguales",
+    "Crecimiento de recaudo",
+    "Trámites por funcionario",
+    "Procesamiento de expedientes",
+    "Crecimiento de cobertura",
+    "Gasto por habitante",
+    "Crecimiento de ingresos"
+  ),
+
+  Medida = c(
+    "Aritmética",
+    "Armónica",
+    "Geométrica",
+    "Aritmética ponderada",
+    "Armónica ponderada*",
+    "Geométrica ponderada",
+    "Aritmética aproximada",
+    "Geométrica aproximada"
+  ),
+
+  Resultado = c(
+    media_dias,
+    H_velocidad,
+    tasa_compuesta,
+    A4,
+    H5,
+    tasa6,
+    A7,
+    tasa8
+  ),
+
+  Unidad = c(
+    "días hábiles",
+    "km/h",
+    "% anual",
+    "trámites",
+    "expedientes/hora",
+    "%",
+    "miles de pesos",
+    "%"
+  )
+)
+
+tabla_html(
+  resumen10,
+  digitos = 2
+)
+```
+
+::: {.callout-important}
+**Nota para interpretar el resumen:** los resultados tienen unidades y escalas diferentes. Por esa razón, la tabla permite consultar cada indicador, pero no comparar directamente cuál resultado es mayor o menor en términos de desempeño.
+:::
+
+### Informe interpretativo
+
+El taller permitió aplicar distintas medidas de tendencia central a indicadores simulados de gestión pública.
+
+En el ejercicio de atención ciudadana, el tiempo promedio de respuesta fue de **`r round(media_dias, 2)` días hábiles**, resultado superior a la meta institucional de cinco días. Esto señala una oportunidad de mejora en los tiempos de atención.
+
+En el ejercicio de las brigadas, la velocidad media armónica para recorridos de igual longitud fue de **`r round(H_velocidad, 2)` km/h**.
+
+Para el crecimiento de la recaudación, la tasa anual compuesta fue de **`r round(tasa_compuesta, 2)` %**.
+
+Por su parte, el promedio de trámites atendidos fue de **`r round(A4, 2)` por funcionario**.
+
+En los datos agrupados, la media armónica ponderada de procesamiento fue de **`r round(H5, 2)` expedientes por hora**, aunque su interpretación como tasa global requiere conocer la exposición u horas correspondientes.
+
+El factor geométrico ponderado de cobertura equivale a un crecimiento de **`r round(tasa6, 2)` %**.
+
+Finalmente, el gasto mensual estimado fue de **`r round(A7, 2)` miles de pesos por habitante**, mientras que el crecimiento geométrico aproximado de ingresos fue de **`r round(tasa8, 2)` %**.
+
+
+### Conclusión general
+
+Las medidas de tendencia central son herramientas útiles para resumir información y apoyar el análisis de la gestión pública.
+
+Sin embargo, no basta con calcular un promedio: es necesario seleccionar la medida de acuerdo con la naturaleza del indicador, verificar sus condiciones matemáticas y explicar el resultado dentro de su contexto administrativo.
+
+La media aritmética permite resumir cantidades aditivas; la media armónica es útil para determinadas tasas y razones; y la media geométrica permite analizar crecimientos acumulados.
+
+Su aplicación adecuada contribuye a interpretar mejor la información y a fundamentar decisiones administrativas.
+
+
+
+# Análisis de dispersión
+
+## Ejercicio 11. varianza, desviación estándar y coeficiente de variación
+
+
+
+En este último ejercicio se complementa el análisis de las medidas de tendencia central mediante el estudio de la dispersión de los datos.
+
+Se seleccionan los ejercicios 1, 4 y 7, con el propósito de calcular la varianza, la desviación estándar y el coeficiente de variación.
+
+Estas medidas permiten identificar qué tan dispersos se encuentran los datos con respecto a su media aritmética y evaluar la representatividad del promedio.
+
+### Conceptos y fórmulas estadísticas
+
+### Media aritmética
+
+Representa el valor promedio de las observaciones.
+
+$$
+\bar{x}=\frac{\sum x_i}{N}
+$$
+
+Para datos agrupados:
+
+$$
+\bar{x}=\frac{\sum f_i x_i}{N}
+$$
+
+### Varianza poblacional
+
+Mide el promedio de las diferencias al cuadrado entre cada observación y la media aritmética.
+
+Para datos no agrupados:
+
+$$
+\sigma^2=\frac{\sum(x_i-\bar{x})^2}{N}
+$$
+
+Para datos agrupados:
+
+$$
+\sigma^2=\frac{\sum f_i(x_i-\bar{x})^2}{N}
+$$
+
+### Desviación estándar poblacional
+
+Es la raíz cuadrada de la varianza. Se expresa en la misma unidad de medida de los datos originales.
+
+$$
+\sigma=\sqrt{\sigma^2}
+$$
+
+### Coeficiente de variación
+
+Permite medir la dispersión relativa de los datos con respecto a su media.
+
+$$
+CV=\frac{\sigma}{\bar{x}}\times100
+$$
+
+Un coeficiente de variación más elevado indica mayor dispersión relativa, mientras que uno más bajo indica mayor homogeneidad relativa.
+
+<LearningViz type_id="VARIANCE" locale_override="es-CO" />
+
+## Ejercicio 1. Dispersión de los tiempos de respuesta
+
+Se retoman los doce tiempos de respuesta a solicitudes ciudadanas del ejercicio 1.
+
+Los datos son:
+
+3, 5, 4, 6, 8, 4, 7, 5, 3, 9, 6 y 4 días hábiles.
+
+Se utiliza la media aritmética previamente calculada y se determina cuánto se aleja cada observación de dicho promedio.
+
+```{r}
+# Datos del ejercicio 1
+
+media_11_1 <- mean(dias)
+
+# Diferencias respecto a la media
+desviaciones_11_1 <- dias - media_11_1
+
+# Diferencias elevadas al cuadrado
+cuadrados_11_1 <- desviaciones_11_1^2
+
+# Varianza poblacional
+varianza_11_1 <- mean(cuadrados_11_1)
+
+# Desviación estándar
+desviacion_11_1 <- sqrt(varianza_11_1)
+
+# Coeficiente de variación
+cv_11_1 <- (desviacion_11_1 / media_11_1) * 100
+
+# Tabla de cálculos
+tabla_cv1 <- data.frame(
+  Dias = dias,
+  Desviacion = desviaciones_11_1,
+  Desviacion_cuadrada = cuadrados_11_1
+)
+
+tabla_html(tabla_cv1, digitos = 4)
+```
+
+### Resultados del ejercicio 1
+
+```{r}
+resultados_cv1 <- data.frame(
+  Indicador = c(
+    "Número de observaciones",
+    "Media aritmética",
+    "Varianza poblacional",
+    "Desviación estándar",
+    "Coeficiente de variación"
+  ),
+  Resultado = c(
+    length(dias),
+    media_11_1,
+    varianza_11_1,
+    desviacion_11_1,
+    cv_11_1
+  ),
+  Unidad = c(
+    "Solicitudes",
+    "Días hábiles",
+    "Días hábiles al cuadrado",
+    "Días hábiles",
+    "%"
+  )
+)
+
+tabla_html(resultados_cv1, digitos = 4)
+```
+
+### Interpretación
+
+La media aritmética de los tiempos de respuesta es de aproximadamente **5,33 días hábiles**.
+
+La varianza poblacional es de aproximadamente **3,39 días cuadrados**, mientras que la desviación estándar es de **1,84 días hábiles**.
+
+El coeficiente de variación es de **34,52 %**, lo que indica que existe una dispersión relativa apreciable entre los tiempos de respuesta de las diferentes solicitudes.
+
+Desde la perspectiva de la administración pública, esto significa que, aunque el promedio permite conocer el tiempo general de atención, existen diferencias entre las solicitudes que deben considerarse al evaluar la eficiencia del servicio.
+
+##  Ejercicio 4. Dispersión del número de trámites atendidos
+
+En el ejercicio 4 se analizaron los trámites atendidos por un grupo de funcionarios.
+
+Se utilizan los valores y sus respectivas frecuencias:
+
+| Trámites (xi) | Frecuencia (fi) |
+|---:|---:|
+| 8 | 3 |
+| 10 | 5 |
+| 12 | 9 |
+| 14 | 8 |
+| 16 | 5 |
+| **Total** | **30** |
+
+Debido a que los datos están agrupados en frecuencias, se calcula la varianza ponderando las desviaciones cuadráticas por sus respectivas frecuencias.
+
+```{r}
+# Datos del ejercicio 4
+
+media_11_4 <- A4
+
+# Desviaciones respecto a la media
+desviaciones_11_4 <- xi4 - media_11_4
+
+# Desviaciones cuadráticas
+cuadrados_11_4 <- desviaciones_11_4^2
+
+# Ponderación por frecuencias
+ponderados_11_4 <- fi4 * cuadrados_11_4
+
+# Varianza poblacional ponderada
+varianza_11_4 <- sum(ponderados_11_4) / sum(fi4)
+
+# Desviación estándar
+desviacion_11_4 <- sqrt(varianza_11_4)
+
+# Coeficiente de variación
+cv_11_4 <- (desviacion_11_4 / media_11_4) * 100
+
+# Tabla de cálculos
+tabla_cv4 <- data.frame(
+  Tramites = xi4,
+  Frecuencia = fi4,
+  Desviacion = desviaciones_11_4,
+  Desviacion_cuadrada = cuadrados_11_4,
+  Frecuencia_por_desviacion_cuadrada = ponderados_11_4
+)
+
+tabla_html(tabla_cv4, digitos = 4)
+```
+
+### Resultados del ejercicio 4
+
+```{r}
+resultados_cv4 <- data.frame(
+  Indicador = c(
+    "Número de funcionarios",
+    "Media aritmética",
+    "Varianza poblacional",
+    "Desviación estándar",
+    "Coeficiente de variación"
+  ),
+  Resultado = c(
+    N4,
+    media_11_4,
+    varianza_11_4,
+    desviacion_11_4,
+    cv_11_4
+  ),
+  Unidad = c(
+    "Funcionarios",
+    "Trámites",
+    "Trámites al cuadrado",
+    "Trámites",
+    "%"
+  )
+)
+
+tabla_html(resultados_cv4, digitos = 4)
+```
+
+### Interpretación
+
+El promedio de trámites atendidos es de aproximadamente **12,47 trámites por funcionario**.
+
+La varianza poblacional es de **5,78 trámites cuadrados**, y la desviación estándar es de aproximadamente **2,40 trámites**.
+
+El coeficiente de variación es de **19,29 %**, lo que evidencia una dispersión relativa menor que la observada en el ejercicio 1.
+
+Esto indica que los funcionarios presentan un comportamiento relativamente más homogéneo en cuanto al número de trámites atendidos.
+
+Desde la gestión pública, este resultado permite identificar que la distribución de las cargas de trabajo presenta una variabilidad relativa menor.
+
+## Ejercicio 7. Dispersión del gasto mensual por habitante
+
+En el ejercicio 7 se analizaron datos agrupados en intervalos correspondientes al gasto mensual por habitante.
+
+Se utilizan las marcas de clase como representación de los valores de cada intervalo.
+
+| Intervalo | Marca de clase | Frecuencia |
+|---|---:|---:|
+| 100 - 200 | 150 | 5 |
+| 200 - 300 | 250 | 9 |
+| 300 - 400 | 350 | 14 |
+| 400 - 500 | 450 | 8 |
+| 500 - 600 | 550 | 4 |
+| **Total** | | **40** |
+
+La varianza y la desviación estándar se calculan utilizando las frecuencias y las marcas de clase.
+
+```{r}
+# Datos del ejercicio 7
+
+marcas_11_7 <- tabla7$mi
+
+frecuencias_11_7 <- tabla7$fi
+
+media_11_7 <- A7
+
+# Desviaciones respecto a la media
+desviaciones_11_7 <- marcas_11_7 - media_11_7
+
+# Desviaciones cuadráticas
+cuadrados_11_7 <- desviaciones_11_7^2
+
+# Ponderación por frecuencias
+ponderados_11_7 <- frecuencias_11_7 * cuadrados_11_7
+
+# Varianza poblacional aproximada
+varianza_11_7 <- sum(ponderados_11_7) / sum(frecuencias_11_7)
+
+# Desviación estándar
+desviacion_11_7 <- sqrt(varianza_11_7)
+
+# Coeficiente de variación
+cv_11_7 <- (desviacion_11_7 / media_11_7) * 100
+
+# Tabla de cálculos
+tabla_cv7 <- data.frame(
+  Marca_de_clase = marcas_11_7,
+  Frecuencia = frecuencias_11_7,
+  Desviacion = desviaciones_11_7,
+  Desviacion_cuadrada = cuadrados_11_7,
+  Frecuencia_por_desviacion_cuadrada = ponderados_11_7
+)
+
+tabla_html(tabla_cv7, digitos = 4)
+```
+
+### Resultados del ejercicio 7
+
+```{r}
+resultados_cv7 <- data.frame(
+  Indicador = c(
+    "Número de observaciones",
+    "Media aritmética aproximada",
+    "Varianza poblacional aproximada",
+    "Desviación estándar aproximada",
+    "Coeficiente de variación aproximado"
+  ),
+  Resultado = c(
+    sum(frecuencias_11_7),
+    media_11_7,
+    varianza_11_7,
+    desviacion_11_7,
+    cv_11_7
+  ),
+  Unidad = c(
+    "Observaciones",
+    "Miles de pesos",
+    "(Miles de pesos) al cuadrado",
+    "Miles de pesos",
+    "%"
+  )
+)
+
+tabla_html(resultados_cv7, digitos = 4)
+```
+
+### Interpretación
+
+El gasto mensual promedio estimado por habitante es de aproximadamente **342,50 miles de pesos**.
+
+La varianza poblacional aproximada es de **13.193,75**, expresada en miles de pesos al cuadrado, mientras que la desviación estándar es de **114,86 miles de pesos**.
+
+El coeficiente de variación es de aproximadamente **33,54 %**, lo que evidencia una dispersión relativa apreciable en los gastos mensuales de los habitantes.
+
+Esto significa que existen diferencias entre los niveles de gasto representados por los distintos intervalos.
+
+Es importante aclarar que estos resultados son aproximados, debido a que se utilizaron marcas de clase y no los valores individuales de cada habitante.
+
+## Comparación general de los tres ejercicios
+
+Para facilitar la interpretación, se presenta una tabla comparativa con los principales resultados obtenidos.
+
+```{r}
+comparacion_cv <- data.frame(
+
+  Ejercicio = c(
+    "Ejercicio 1: Tiempos de respuesta",
+    "Ejercicio 4: Trámites atendidos",
+    "Ejercicio 7: Gasto por habitante"
+  ),
+
+  Media = c(
+    media_11_1,
+    media_11_4,
+    media_11_7
+  ),
+
+  Varianza = c(
+    varianza_11_1,
+    varianza_11_4,
+    varianza_11_7
+  ),
+
+  Desviacion_estandar = c(
+    desviacion_11_1,
+    desviacion_11_4,
+    desviacion_11_7
+  ),
+
+  Coeficiente_variacion = c(
+    cv_11_1,
+    cv_11_4,
+    cv_11_7
+  )
+)
+
+tabla_html(comparacion_cv, digitos = 2)
+```
+
+### Gráfica comparativa del coeficiente de variación
+
+Como los coeficientes de variación son porcentajes, sí es apropiado compararlos mediante una misma escala.
+
+```{r}
+grafico_cv <- data.frame(
+  Ejercicio = c(
+    "Ejercicio 1",
+    "Ejercicio 4",
+    "Ejercicio 7"
+  ),
+  Coeficiente = c(
+    cv_11_1,
+    cv_11_4,
+    cv_11_7
+  )
+)
+
+grafico_cv$Ejercicio <- factor(
+  grafico_cv$Ejercicio,
+  levels = c(
+    "Ejercicio 1",
+    "Ejercicio 4",
+    "Ejercicio 7"
+  )
+)
+
+ggplot2::ggplot(
+  grafico_cv,
+  ggplot2::aes(
+    x = Ejercicio,
+    y = Coeficiente,
+    fill = Ejercicio
+  )
+) +
+  ggplot2::geom_col(
+    width = 0.6,
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(
+      label = paste0(
+        round(Coeficiente, 2),
+        "%"
+      )
+    ),
+    vjust = -0.5,
+    fontface = "bold",
+    size = 4
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c(
+      "Ejercicio 1" = azul,
+      "Ejercicio 4" = verde,
+      "Ejercicio 7" = morado
+    )
+  ) +
+  ggplot2::labs(
+    title = "Comparación del coeficiente de variación",
+    subtitle = "Dispersión relativa de los tres conjuntos de datos",
+    x = "Ejercicios analizados",
+    y = "Coeficiente de variación (%)"
+  ) +
+  ggplot2::expand_limits(
+    y = max(grafico_cv$Coeficiente) * 1.15
+  ) +
+  tema_esap
+```
+
+### Análisis comparativo
+
+Al comparar los tres resultados se observa que:
+
+- **Ejercicio 1 (34,52 %):** presenta el mayor coeficiente de variación, lo que significa que los tiempos de respuesta tienen la mayor dispersión relativa de los tres conjuntos analizados.
+- **Ejercicio 4 (19,29 %):** presenta el menor coeficiente de variación, indicando una mayor homogeneidad relativa en el número de trámites atendidos por los funcionarios.
+- **Ejercicio 7 (33,54 %):** presenta una dispersión relativa apreciable en los gastos mensuales por habitante, aunque su cálculo es aproximado debido al uso de marcas de clase.
+
+Es importante señalar que el coeficiente de variación permite comparar la dispersión relativa, incluso cuando los indicadores tienen unidades diferentes, siempre que sus medias sean positivas y la escala de medición tenga un cero significativo.
+
+## Conclusión del análisis de dispersión
+
+El cálculo de la varianza, la desviación estándar y el coeficiente de variación permitió complementar el estudio de las medidas de tendencia central.
+
+Los resultados muestran que el ejercicio 1 presenta la mayor variabilidad relativa, seguido del ejercicio 7. Por su parte, el ejercicio 4 evidencia una distribución relativamente más homogénea.
+
+Desde la perspectiva de la Administración Pública, estas medidas son importantes porque permiten analizar no solamente los resultados promedio, sino también las diferencias existentes entre las observaciones.
+
+En consecuencia, el análisis estadístico de la gestión pública debe considerar tanto las medidas de tendencia central como las medidas de dispersión, ya que ambas proporcionan información complementaria para comprender los indicadores, evaluar comportamientos y apoyar la toma de decisiones.
+
+---
+
+
+
+# Anexo. Verificación de algunos cálculos
+
+Las siguientes comprobaciones contrastan los resultados calculados mediante las fórmulas anteriores con funciones disponibles en paquetes estadísticos.
+
+```{r}
+verificaciones <- data.frame(
+
+  Medida = c(
+    "Media armónica de velocidades",
+    "Media geométrica de factores de recaudo",
+    "Media armónica ponderada del ejercicio 5",
+    "Media geométrica ponderada del ejercicio 6"
+  ),
+
+  Calculo_principal = c(
+    H_velocidad,
+    G_recaudo,
+    H5,
+    G6
+  ),
+
+  Verificacion_paquete = c(
+    psych::harmonic.mean(velocidad),
+
+    DescTools::Gmean(factores),
+
+    psych::harmonic.mean(
+      rep(xi5, times = fi5)
+    ),
+
+    DescTools::Gmean(
+      rep(xi6, times = fi6)
+    )
+  )
+)
+
+tabla_html(
+  verificaciones,
+  digitos = 5
+)
+```
+
+::: {.callout-note}
+**Cierre:** las verificaciones permiten revisar la consistencia de los cálculos. Las funciones de los paquetes se utilizan como contraste; la interpretación estadística sigue dependiendo de las características de cada ejercicio.
+:::
+
+---
+
+<div style="text-align:center; color:#17365D; font-weight:600; padding:1rem 0;">
+ESCUELA SUPERIOR DE ADMINISTRACIÓN PÚBLICA – ESAP
+
+<br>
+
+<div style="text-align: center; margin: 25px 0;">
+
+<img src="Logo_Esap.png" 
+     alt="Logo ESAP" 
+     width="180">
+
+</div>
+
+Taller de Estadística Descriptiva
+</div>
+
